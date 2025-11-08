@@ -1,0 +1,2289 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE COAT WARRIORS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All CSS styles remain the same as in the original file */
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #0ea5e9;
+            --dark-blue: #1e3a8a;
+            --light-blue: #dbeafe;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-teal: #14b8a6;
+            --accent-yellow: #fbbf24;
+            --accent-amber: #f59e0b;
+            --vibrant-blue: #3b82f6;
+            --vibrant-green: #22c55e;
+            --vibrant-purple: #a855f7;
+            --vibrant-pink: #e879f9;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            --gradient-green: linear-gradient(135deg, var(--accent-green), #34d399);
+            --gradient-orange: linear-gradient(135deg, var(--accent-orange), #f97316);
+            --gradient-red: linear-gradient(135deg, var(--accent-red), #f87171);
+            --gradient-purple: linear-gradient(135deg, var(--accent-purple), #a78bfa);
+            --gradient-pink: linear-gradient(135deg, var(--accent-pink), #f472b6);
+            --gradient-teal: linear-gradient(135deg, var(--accent-teal), #2dd4bf);
+            --gradient-yellow: linear-gradient(135deg, var(--accent-yellow), #f59e0b);
+            --gradient-vibrant: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 2px 5px rgba(0, 0, 0, 0.08);
+            --shadow-xl: 0 5px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px;
+            color: #1e3a8a;
+            font-size: 8.25px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 9px;
+        }
+
+        .logo h1 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.08);
+            margin-bottom: 1.5px;
+            background: var(--gradient-vibrant);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo p {
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.525rem;
+        }
+
+        .page {
+            background: white;
+            border-radius: 9px;
+            padding: 9px;
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            display: none;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .promo-banner {
+            background: var(--gradient-vibrant);
+            color: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            margin-bottom: 11.25px;
+            text-align: center;
+            font-size: 0.45rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: 1;
+        }
+
+        .promo-banner h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-banner p {
+            line-height: 1.4;
+            text-align: justify;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group {
+            margin-bottom: 6px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 1.5px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.525rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 4.5px 6.75px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            font-size: 0.525rem;
+            background: #f8fafc;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.15);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .password-container .form-input {
+            padding-right: 22.5px;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 7.5px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-blue);
+            font-size: 0.525rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5px 7.5px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            gap: 3px;
+            width: 100%;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(26, 86, 219, 0.2);
+        }
+
+        .btn-contact {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-purple {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-purple:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(139, 92, 246, 0.2);
+        }
+
+        .btn-red {
+            background: var(--gradient-red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-orange {
+            background: var(--gradient-orange);
+            color: white;
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .error-box {
+            background: #fee2e2;
+            color: var(--accent-red);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-red);
+        }
+
+        .success-box {
+            background: #d1fae5;
+            color: var(--accent-green);
+            padding: 3.75px 5.25px;
+            border-radius: 2.25px;
+            margin-top: 4.5px;
+            display: none;
+            font-weight: 600;
+            font-size: 0.525rem;
+            border-left: 2.25px solid var(--accent-green);
+        }
+
+        .notification-box {
+            background: #fef3c7;
+            color: #d97706;
+            padding: 7.5px;
+            border-radius: 4.5px;
+            margin-top: 7.5px;
+            font-weight: 600;
+            font-size: 0.525rem;
+            text-align: center;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .quiz-notification {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            padding: 11.25px;
+            border-radius: 7.5px;
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            display: none;
+            max-width: 225px;
+            border-left: 3.75px solid var(--accent-green);
+            animation: slideInRight 0.3s ease;
+            transform: translateX(100%);
+        }
+
+        .quiz-notification.show {
+            display: block;
+            transform: translateX(0);
+        }
+
+        .quiz-notification.warning {
+            border-left-color: var(--accent-orange);
+        }
+
+        .quiz-notification.error {
+            border-left-color: var(--accent-red);
+        }
+
+        .quiz-notification-content {
+            display: flex;
+            flex-direction: column;
+            gap: 7.5px;
+        }
+
+        .quiz-notification-title {
+            font-weight: 700;
+            font-size: 0.6rem;
+            color: var(--dark-blue);
+        }
+
+        .quiz-notification-message {
+            font-size: 0.525rem;
+            color: #4b5563;
+        }
+
+        .quiz-notification-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .quiz-notification-btn {
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.4875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .quiz-notification-btn.primary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .quiz-notification-btn.secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .main-page-buttons {
+            display: grid;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-access-section {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 9px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            padding-bottom: 4.5px;
+            border-bottom: 1.5px solid var(--light-blue);
+        }
+
+        .quiz-title-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.25px;
+            width: 80%;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 0.525rem;
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        .timer-container {
+            display: flex;
+            gap: 4.5px;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .timer, .question-timer {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 2.25px 4.5px;
+            border-radius: 7.5px;
+            font-weight: 700;
+            font-size: 0.525rem;
+            box-shadow: var(--shadow);
+            white-space: nowrap;
+        }
+
+        .timer.total-timer {
+            background: var(--gradient-orange);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4.5px;
+            background: #e5e7eb;
+            border-radius: 2.25px;
+            overflow: hidden;
+            margin-bottom: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 2.25px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(10.5px, 1fr));
+            gap: 2.25px;
+            margin-bottom: 6px;
+        }
+
+        .question-nav-item {
+            width: 10.5px;
+            height: 10.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2.25px;
+            font-weight: 700;
+            font-size: 0.375rem;
+            cursor: pointer;
+            background: white;
+            border: 1.5px solid var(--light-blue);
+            transition: all 0.2s;
+        }
+
+        .question-nav-item.current {
+            background: var(--gradient-vibrant);
+            color: white;
+            border-color: var(--primary-blue);
+            transform: scale(1.1);
+        }
+
+        .question-nav-item.solved {
+            background: var(--gradient-green);
+            color: white;
+            border-color: var(--accent-green);
+        }
+
+        .question-nav-item.visited {
+            background: var(--gradient-orange);
+            color: white;
+            border-color: var(--accent-orange);
+        }
+
+        .question-container {
+            margin-bottom: 6px;
+        }
+
+        .question-text {
+            font-size: 0.5625rem;
+            font-weight: 700;
+            margin-bottom: 4.5px;
+            color: var(--dark-blue);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3px;
+            margin-bottom: 6px;
+        }
+
+        .option {
+            padding: 3.75px 6px;
+            border: 1.5px solid var(--light-blue);
+            border-radius: 3.75px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            background: #f8fafc;
+            font-size: 0.525rem;
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary-blue);
+            background: #e0f2fe;
+            transform: translateY(-1px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: #dbeafe;
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: #d1fae5;
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-red);
+            background: #fee2e2;
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .reasoning {
+            background: #f8fafc;
+            border-radius: 3.75px;
+            padding: 6px;
+            margin-top: 6px;
+            display: none;
+            border-left: 2.25px solid var(--primary-blue);
+            font-size: 0.525rem;
+        }
+
+        .reasoning-title {
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--dark-blue);
+            font-size: 0.5625rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 9px;
+        }
+
+        .nav-btn {
+            padding: 3.75px 5.25px;
+            border-radius: 3.75px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 0.525rem;
+            display: flex;
+            align-items: center;
+            gap: 2.25px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            color: white;
+        }
+
+        .btn-reasoning {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-reasoning.disabled {
+            background: #dc3545;
+            color: white;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn-reasoning.disabled:hover {
+            background: #dc3545;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-submit {
+            background: var(--gradient-green);
+            color: white;
+        }
+
+        .results-header-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 3.75px;
+            margin-bottom: 9px;
+        }
+
+        .results-header-buttons .btn {
+            padding: 3px 4.5px;
+            font-size: 0.4875rem;
+            width: 100%;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+            border-radius: 6px;
+            padding: 9px;
+            text-align: center;
+            margin-bottom: 9px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-vibrant);
+        }
+
+        .result-card h2 {
+            font-size: 0.675rem;
+            margin-bottom: 6px;
+            color: var(--dark-blue);
+        }
+
+        .result-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.525rem;
+            margin-top: 6px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-card th, .result-card td {
+            padding: 3.75px;
+            border: 1px solid #dbeafe;
+            text-align: left;
+        }
+
+        .result-card th {
+            background-color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .result-card td {
+            background-color: #f8fafc;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5px;
+            margin-top: 9px;
+        }
+
+        .all-mcqs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11.25px;
+        }
+
+        .all-mcq-item {
+            padding: 7.5px;
+            border: 1px solid var(--light-blue);
+            border-radius: 6px;
+            background: #f8fafc;
+            position: relative;
+        }
+
+        .all-mcq-item .question-text {
+            color: var(--dark-blue);
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .all-mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 4.5px;
+        }
+
+        .all-mcq-option {
+            font-size: 0.525rem;
+            padding: 3px 4.5px;
+            border-radius: 3px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .all-mcq-option.correct {
+            background: #d1fae5;
+            color: var(--accent-green);
+            font-weight: 600;
+            border-color: #a7f3d0;
+        }
+
+        .all-mcq-reasoning {
+            margin-top: 6px;
+            font-size: 0.525rem;
+            color: #4b5563;
+            padding: 6px;
+            background: #f8fafc;
+            border-radius: 3px;
+            border-left: 2.25px solid var(--primary-blue);
+        }
+
+        .all-mcq-reasoning strong {
+            color: var(--dark-blue);
+        }
+
+        .quick-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            gap: 6px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 4.5px;
+            padding: 6px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 2px solid var(--primary-blue);
+        }
+
+        .stat-card.correct {
+            border-top-color: var(--accent-green);
+        }
+
+        .stat-card.incorrect {
+            border-top-color: var(--accent-red);
+        }
+
+        .stat-card.unanswered {
+            border-top-color: var(--accent-orange);
+        }
+
+        .stat-value {
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 1.5px;
+        }
+
+        .stat-label {
+            font-size: 0.4875rem;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .performance-meter {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .performance-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            background: var(--gradient-vibrant);
+        }
+
+        @media (max-width: 768px) {
+            .quiz-header {
+                flex-direction: column;
+                gap: 4.5px;
+                align-items: flex-start;
+            }
+            
+            .navigation-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-container {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin-top: 3.75px;
+                justify-content: flex-end;
+                width: 100%;
+            }
+            
+            .quiz-title-container {
+                width: 100%;
+            }
+            
+            .result-actions {
+                flex-direction: column;
+            }
+            
+            .promo-banner {
+                padding: 9px;
+            }
+            
+            .promo-banner h2 {
+                font-size: 0.6rem;
+            }
+            
+            .promo-banner p {
+                font-size: 0.4125rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-notification" id="quiz-notification">
+        <div class="quiz-notification-content">
+            <div class="quiz-notification-title" id="notification-title">Quiz Progress Found</div>
+            <div class="quiz-notification-message" id="notification-message">You have an unfinished quiz. Do you want to continue where you left off?</div>
+            <div class="quiz-notification-actions">
+                <button class="quiz-notification-btn secondary" id="notification-no">Start Fresh</button>
+                <button class="quiz-notification-btn primary" id="notification-yes">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <h1>WHITE COAT WARRIORS</h1>
+            <p>Excellence in Educational Assessment</p>
+        </div>
+
+        <div id="signin-page" class="page active">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-lock"></i> Access Test</h2>
+            <p>Sign in or use your access code</p>
+            
+            <div class="main-page-buttons">
+                <button class="btn btn-primary" onclick="showQuizAccessForm()">
+                    <i class="fas fa-key"></i>
+                    <span>Sign In with Quiz Access Code</span>
+                </button>
+                <button class="btn btn-primary" onclick="showRegistrationPage()">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up to Get Quiz Access</span>
+                </button>
+                <button class="btn btn-purple" onclick="showDeveloperAccessForm()">
+                    <i class="fas fa-code"></i>
+                    <span>Developer Access</span>
+                </button>
+            </div>
+            
+            <div id="developer-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-user-secret"></i> Developer Login</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="developerPassword" class="form-input" placeholder="Enter the Developer Password">
+                    <i class="fas fa-eye-slash input-icon" id="toggleDeveloperPassword"></i>
+                </div>
+                <button class="btn btn-purple" onclick="checkDeveloperPassword()">
+                    <span>Log In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="dev-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid developer password.
+                </div>
+            </div>
+            
+            <div id="quiz-access-form" class="quiz-access-section">
+                <h3><i class="fas fa-key"></i> Enter Quiz Access Code</h3>
+                <div class="password-container input-container">
+                    <input type="password" id="quizAccessCode" class="form-input" placeholder="Enter your 12-Digit Quiz Access Code here">
+                    <i class="fas fa-eye-slash input-icon" id="toggleQuizAccessCode"></i>
+                </div>
+                <button class="btn btn-primary" onclick="accessQuiz(document.getElementById('quizAccessCode').value)">
+                    <span>Access Quiz</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <div id="quiz-error-box" class="error-box">
+                    <i class="fas fa-exclamation-circle"></i> Invalid quiz access code.
+                </div>
+            </div>
+            
+        </div>
+
+        <div id="registration-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+            
+            <h2><i class="fas fa-user-edit"></i> Student Registration</h2>
+            <p>Please provide your details to register</p>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user"></i> Student Name</label>
+                <input type="text" id="studentName" class="form-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-user-friends"></i> Father Name</label>
+                <input type="text" id="fatherName" class="form-input" placeholder="Enter your father's name">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="Enter your email address">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-phone"></i> Mobile Number (WhatsApp)</label>
+                <input type="tel" id="mobile" class="form-input" placeholder="+92XXXXXXXXXX">
+            </div>
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-city"></i> City / District</label>
+                <input type="text" id="city" class="form-input" placeholder="Enter your city/district">
+            </div>
+            <button class="btn btn-primary" onclick="handleRegistration()">
+                <span>Submit to Get Access to Quiz</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-red" style="margin-top: 3.75px;" onclick="showPage('signin-page')">
+                <i class="fas fa-chevron-left"></i> Back to Home
+            </button>
+        </div>
+
+        <div id="quiz-page" class="page">
+            <div class="promo-banner">
+                <h2><i class="fas fa-graduation-cap"></i> Unlock Your Potential with WHITE COAT WARRIORS</h2>
+                <p>Boost your preparation with WHITE COAT WARRIORS's realistic online tests, crafted by experts to mirror the actual exam's pattern and challenge. Experience instant feedback, detailed analysis, and flexible online access – your pathway to confidence and success!</p>
+            </div>
+
+            <div class="quiz-header">
+                <div class="quiz-title-container">
+                    <h2 id="quiz-title"></h2>
+                    <div class="quiz-info">
+                        <span><i class="fas fa-book"></i> Subject: <span id="quiz-subject">English Grammar</span></span>
+                        <span><i class="fas fa-clock"></i> Per MCQ: <span id="per-mcq-time">1</span> Minute</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer" id="question-timer">60</div>
+                <div class="timer total-timer" id="timer">40:00</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quiz-progress"></div>
+            </div>
+
+            <div class="question-nav" id="question-nav"></div>
+            
+            <div class="question-container">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-container" id="options-container"></div>
+                <div class="reasoning" id="reasoning">
+                    <div class="reasoning-title"><i class="fas fa-lightbulb"></i> Explanation:</div>
+                    <div id="reasoning-text"></div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="nav-btn btn-back" onclick="navigateQuestion('prev')">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="nav-btn btn-next" onclick="navigateQuestion('next')">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="nav-btn btn-reasoning disabled" id="reasoning-btn" onclick="toggleReasoning()">
+                    <i class="fas fa-lightbulb"></i> Reasoning
+                </button>
+                <button class="nav-btn btn-submit" onclick="submitTest()">
+                    Submit <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="results-page" class="page">
+            <div class="results-header-buttons">
+                <a id="website-link" href="#" target="_blank" class="btn btn-primary"><i class="fas fa-globe"></i> Website</a>
+                <a id="whatsapp-contact-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp Contact</a>
+                <a id="whatsapp-community-link" href="#" target="_blank" class="btn btn-whatsapp"><i class="fas fa-users"></i> Whatsapp Community</a>
+            </div>
+            
+            <div class="quick-stats">
+                <div class="stat-card correct">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card incorrect">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card unanswered">
+                    <div class="stat-value" id="unanswered-count">0</div>
+                    <div class="stat-label">Unanswered</div>
+                </div>
+            </div>
+            
+            <div class="performance-meter">
+                <div class="performance-fill" id="performance-fill"></div>
+            </div>
+            
+            <div class="result-card">
+                <h2><i class="fas fa-user-graduate"></i> Student Information</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Field</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-info-table"></tbody>
+                </table>
+            </div>
+
+            <div class="result-card">
+                <h2><i class="fas fa-chart-bar"></i> Test Results</h2>
+                <table>
+                    <tbody id="quiz-results-table"></tbody>
+                </table>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="restartTest()">
+                    <i class="fas fa-redo"></i> Retake Full Test
+                </button>
+                <button class="btn btn-primary" onclick="retakeIncorrect()">
+                    <i class="fas fa-bolt"></i> Retake Incorrect Questions
+                </button>
+                <button class="btn btn-primary" onclick="viewAllMcqs()">
+                    <i class="fas fa-clipboard-list"></i> View All MCQs
+                </button>
+            </div>
+        </div>
+
+        <div id="all-mcqs-page" class="page">
+            <h2><i class="fas fa-list-alt"></i> All MCQs and Solutions</h2>
+            <div class="all-mcqs-list" id="all-mcqs-list"></div>
+            <button class="btn btn-primary" onclick="showPage('results-page')">
+                <i class="fas fa-arrow-left"></i> Back to Results
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html><script>// ***************************************************************
+// !! IMPORTANT: GOOGLE APPS SCRIPT URL FOR DATA LOGGING !!
+const SHEET_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2N316gzPWvSV7_59Mjx49idXLH8Sc7S_S0nHhvGjYxhhGjTm8UBnsRB4VGgeuluL0/exec';
+// ***************************************************************
+
+// Quiz Data
+const quizData_WCW_PHY_0011 = [
+    {
+        question: "Q1: The dimensionless quantity describing the angle swept out by a line segment from the axis of rotation to a point on a rotating body is precisely defined as:",
+        options: [
+            "Linear displacement",
+            "Angular momentum",
+            "Angular displacement",
+            "Rotational inertia"
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that angular displacement is defined as the angle swept out by a line segment from the axis of rotation to a point on the rotating body, and it is a dimensionless quantity."
+    },
+    {
+        question: "Q2: For uniform angular motion, the average angular velocity will always exhibit a specific relationship with the instantaneous angular velocity. This relationship implies:",
+        options: [
+            "The average angular velocity is always greater than the instantaneous angular velocity.",
+            "They are equivalent in value.",
+            "The instantaneous angular velocity is always changing, unlike the average.",
+            "They are only equivalent when the displacement is zero."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that for uniform angular motion, average angular velocity equals instantaneous angular velocity."
+    },
+    {
+        question: "Q3: An object maintains a constant speed while moving in a circular path. The nature of its acceleration in this scenario is primarily characterized by:",
+        options: [
+            "Its acceleration being zero, as speed is constant.",
+            "Its acceleration being directed tangentially, changing its speed.",
+            "Its acceleration being directed away from the center of the path.",
+            "Its acceleration continuously changing the direction of its velocity towards the center."
+        ],
+        correctAnswer: 3,
+        reasoning: "The Book theory State that an object moving in a circular path at a constant speed still undergoes acceleration because its direction of velocity is constantly changing. This acceleration is called centripetal acceleration, and it is always directed towards the center of the circular path."
+    },
+    {
+        question: "Q4: The direction of angular velocity for a rotating body is conventionally determined by a specific rule. This rule dictates the angular velocity vector's orientation along the axis of rotation based on:",
+        options: [
+            "The Right-Hand Rule, aligning with the thumb when fingers curl in rotation's direction.",
+            "The Left-Hand Rule, perpendicular to the plane of rotation.",
+            "Always opposite to the direction of linear velocity.",
+            "Towards the center of the circular path."
+        ],
+        correctAnswer: 0,
+        reasoning: "The Book theory State that the direction of angular velocity is determined by the Right-Hand Rule: If fingers curl in the direction of rotation, the thumb points in the direction of angular velocity (along the axis of rotation)."
+    },
+    {
+        question: "Q5: When a point on a rotating body has its linear velocity vector perpendicular to its radius vector, the scalar relationship between linear speed and angular speed is expressed as:",
+        options: [
+            "Linear speed equals the radius divided by angular speed.",
+            "Angular speed equals the product of linear speed and radius.",
+            "Linear speed is the product of the radius and angular speed.",
+            "Linear speed is always independent of angular speed."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that the scalar form relating linear velocity (speed) and angular velocity (speed) is 'v = rω', specifically when the linear velocity vector is perpendicular to the radius vector, which is typical for points on a rotating body."
+    },
+    {
+        question: "Q6: Centripetal force and centripetal acceleration share a fundamental directional characteristic. This common direction is always:",
+        options: [
+            "Perpendicular to the instantaneous linear velocity.",
+            "Towards the center of the circular path.",
+            "Along the axis of rotation.",
+            "Opposite to the direction of angular displacement."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that centripetal acceleration and centripetal force are always directed towards the center of the circular path. They are also always perpendicular to the instantaneous linear velocity."
+    },
+    {
+        question: "Q7: The SI unit for angular acceleration, as described in the context of rotational motion, is:",
+        options: [
+            "Revolutions per second squared",
+            "Degrees per second squared",
+            "Radians per minute squared",
+            "Radians per second squared"
+        ],
+        correctAnswer: 3,
+        reasoning: "The Book theory State that the SI unit for angular acceleration is rad/s² (radians per second squared)."
+    },
+    {
+        question: "Q8: An object moving in a circle experiences two distinct types of acceleration if its speed is also changing. The acceleration component responsible for altering the *magnitude* of its linear velocity is identified as:",
+        options: [
+            "Tangential (linear) acceleration",
+            "Centripetal acceleration",
+            "Angular acceleration",
+            "Rotational acceleration"
+        ],
+        correctAnswer: 0,
+        reasoning: "The Book theory State that tangential (linear) acceleration is caused by a change in the magnitude of velocity (speed)."
+    },
+    {
+        question: "Q9: According to Newton's Second Law, the centripetal force acting on an object moving in a circular path is directly proportional to its mass and its centripetal acceleration. This relationship fundamentally implies that to maintain circular motion:",
+        options: [
+            "A net force must be absent.",
+            "The object's inertia will naturally guide it in a circle.",
+            "A continuous force must constantly change the object's direction.",
+            "The force must be directed tangentially to the path."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that to move in a circle, a continuous force must act on the object to constantly change its direction of motion. This force is the centripetal force, which is 'F_c = m a_c' based on Newton's Second Law."
+    },
+    {
+        question: "Q10: The angular displacement is defined as a ratio involving arc length and radius. For this ratio to be valid and to convert properly, the angular displacement must be expressed in:",
+        options: [
+            "Degrees",
+            "Revolutions",
+            "Radians",
+            "Gradians"
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that the formula 'S = rθ' requires θ to be in radians. Angular displacement (θ) is a dimensionless quantity (ratio of arc length to radius) and its SI unit is the radian."
+    },
+    {
+        question: "Q11: If an object's angular velocity is described in RPM (revolutions per minute), converting it to the SI unit requires knowledge of which specific conversion factor relating revolutions and time?",
+        options: [
+            "The number of degrees in a radian.",
+            "The number of radians in a revolution and seconds in a minute.",
+            "The ratio of arc length to radius.",
+            "The inverse of centripetal acceleration."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that angular velocity units include rad/s (SI unit) and RPM (revolutions per minute). To convert RPM to rad/s, one needs to convert revolutions to radians (1 revolution = 2π radians) and minutes to seconds (1 minute = 60 seconds)."
+    },
+    {
+        question: "Q12: The velocity vector of a point on a rotating body can be described in terms of its angular velocity and its radius vector. This vector relationship states that the linear velocity is:",
+        options: [
+            "Always parallel to the radius vector.",
+            "The cross product of angular velocity and the radius vector.",
+            "The dot product of angular velocity and the radius vector.",
+            "Directly proportional to the inverse of the angular velocity."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that the vector form relating linear velocity and angular velocity is 'v = ω × r', where '×' denotes the cross product."
+    },
+    {
+        question: "Q13: A car is navigating a circular turn at a steady speed. If the radius of the turn were to be doubled while the car's speed remained unchanged, the centripetal force required to keep the car on its path would:",
+        options: [
+            "Double.",
+            "Halve.",
+            "Quadruple.",
+            "Remain unchanged."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that centripetal force is given by 'F_c = m v² / r'. If 'r' is doubled and 'v' is kept constant, 'F_c' will be divided by two, meaning it will halve."
+    },
+    {
+        question: "Q14: For a point on a rotating body, the linear acceleration that causes a change in the magnitude of its linear velocity is directly related to its angular acceleration. This relationship implies that if the angular acceleration is constant and non-zero, then the linear speed of the point is:",
+        options: [
+            "Constant.",
+            "Increasing at a constant rate.",
+            "Decreasing at a constant rate.",
+            "Changing its magnitude at a constant rate."
+        ],
+        correctAnswer: 3,
+        reasoning: "The Book theory State that 'a = rα' applies to tangential acceleration, which changes the magnitude of linear velocity. If angular acceleration 'α' is constant and non-zero, then the tangential acceleration 'a' is also constant and non-zero (for a fixed radius 'r'). A constant non-zero tangential acceleration means the linear speed's magnitude is changing at a constant rate."
+    },
+    {
+        question: "Q15: The concept of inertia suggests that an object without any net force tends to move in a straight line at constant velocity. Therefore, for an object to deviate into a circular path, it inherently requires:",
+        options: [
+            "An internal balancing force.",
+            "An absence of external forces.",
+            "A continuous net force acting perpendicular to its instantaneous velocity.",
+            "A force acting in the direction of its instantaneous velocity."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that to move in a circle, a continuous force must act on the object to constantly change its direction of motion. This force, centripetal force, is always perpendicular to the instantaneous linear velocity."
+    },
+    {
+        question: "Q16: A rigid body experiences an increasing rotational speed. In this scenario, its angular acceleration vector will always align:",
+        options: [
+            "Opposite to the direction of its angular velocity vector.",
+            "Perpendicular to its angular displacement vector.",
+            "In the same direction as its angular velocity vector.",
+            "Towards the center of its rotation."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that the direction of angular acceleration is along the axis of rotation, in the same direction as the change in angular velocity. If rotational speed is increasing, the angular velocity vector's magnitude is increasing in its current direction, so the change in angular velocity is in the same direction as the angular velocity itself."
+    },
+    {
+        question: "Q17: A child on a merry-go-round moves with uniform angular velocity. Compared to a point closer to the center, a point near the outer edge of the merry-go-round will have:",
+        options: [
+            "A smaller linear speed but the same angular speed.",
+            "The same linear speed but a larger angular speed.",
+            "A larger linear speed and the same angular speed.",
+            "Both a larger linear speed and a larger angular speed."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that linear speed 'v = rω'. Since 'ω' (angular speed) is uniform for all points on the rigid merry-go-round, a larger radius 'r' for the outer edge implies a larger linear speed 'v'."
+    },
+    {
+        question: "Q18: An object in circular motion at constant speed possesses centripetal acceleration. If its angular velocity is doubled while its radius is kept constant, its centripetal acceleration will change by a factor of:",
+        options: [
+            "Two.",
+            "Four.",
+            "One-half.",
+            "One-fourth."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that centripetal acceleration is 'a_c = ω²r'. If 'ω' is doubled, 'ω²' becomes (2ω)² = 4ω². Thus, 'a_c' increases by a factor of four."
+    },
+    {
+        question: "Q19: If an object's linear velocity vector is changing both in magnitude and direction while moving in a circular path, this implies the presence of:",
+        options: [
+            "Centripetal force only.",
+            "Tangential acceleration only.",
+            "Both centripetal and tangential acceleration components.",
+            "Angular displacement only."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that centripetal acceleration causes a change in the *direction* of velocity, and tangential acceleration causes a change in the *magnitude* of velocity (speed). If both magnitude and direction are changing, both types of acceleration components must be present."
+    },
+    {
+        question: "Q20: For an object undergoing circular motion, its linear displacement (arc length) is proportionally related to its angular displacement. If the angular displacement is doubled, its arc length will also double, provided the radius of the path:",
+        options: [
+            "Is also doubled.",
+            "Remains constant.",
+            "Is halved.",
+            "Is irrelevant to the proportionality."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that 'S = rθ', where 'S' is arc length and 'θ' is angular displacement. If 'θ' is doubled and 'r' (radius) remains constant, then 'S' will also double."
+    },
+    {
+        question: "Q21: A satellite orbits the Earth in a perfectly circular path at a constant speed. Its centripetal force is directly responsible for which of the following characteristics of its motion?",
+        options: [
+            "Maintaining its constant orbital speed.",
+            "Increasing its kinetic energy.",
+            "Continuously altering its direction of travel.",
+            "Decreasing its gravitational potential energy."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that centripetal force is the force that compels a body to move in a circular path, constantly changing its direction of motion. It does not affect the speed (magnitude of linear velocity) if the motion is at constant speed."
+    },
+    {
+        question: "Q22: Consider a scenario where an object's angular displacement is measured in degrees. To correctly calculate its linear displacement using the standard formula, one must first convert the angular displacement to:",
+        options: [
+            "Revolutions.",
+            "Gradians.",
+            "Radians.",
+            "Steradians."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that the formula 'S = rθ' (for arc length) requires 'θ' (angular displacement) to be in radians."
+    },
+    {
+        question: "Q23: An object is rotating such that its angular velocity is changing at a constant rate. This implies that its angular acceleration is constant. Consequently, the linear acceleration component responsible for changing the object's speed will:",
+        options: [
+            "Be constant.",
+            "Increase proportionally with time.",
+            "Decrease proportionally with time.",
+            "Be zero."
+        ],
+        correctAnswer: 0,
+        reasoning: "The Book theory State that 'a = rα' applies to tangential acceleration, which changes the magnitude of linear velocity (speed). If angular acceleration 'α' is constant, then 'a' (tangential acceleration) must also be constant for a given radius 'r'."
+    },
+    {
+        question: "Q24: If an object's centripetal acceleration is known in terms of its angular velocity and radius, and its mass is also known, then its centripetal force can be derived directly using the principle of:",
+        options: [
+            "Conservation of energy.",
+            "Newton's First Law of Motion.",
+            "Newton's Second Law of Motion.",
+            "Conservation of angular momentum."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that formulas for centripetal force ('F_c = m a_c') are based on Newton's Second Law (F = ma)."
+    },
+    {
+        question: "Q25: An object is undergoing circular motion such that its instantaneous angular velocity is precisely three revolutions per second. This angular velocity, when expressed in the standard SI unit, would be equivalent to:",
+        options: [
+            "Approximately 180 degrees per second.",
+            "Approximately 6π radians per second.",
+            "Approximately 3 radians per second.",
+            "Approximately 360 RPM."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that 1 revolution equals 2π radians. Therefore, 3 revolutions per second equals 3 * 2π = 6π radians per second. The SI unit for angular velocity is rad/s."
+    },
+    {
+        question: "Q26: The relationship between linear velocity and angular velocity for a point on a rotating body can be described in scalar form when the linear velocity vector is perpendicular to the radius vector. If the angular velocity is constant, a point further from the axis of rotation will exhibit:",
+        options: [
+            "A proportionally smaller linear speed.",
+            "An inversely proportional linear speed.",
+            "A proportionally larger linear speed.",
+            "An unchanged linear speed."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that 'v = rω'. If 'ω' is constant, 'v' is directly proportional to 'r'. Therefore, a larger 'r' leads to a proportionally larger 'v'."
+    },
+    {
+        question: "Q27: An object's centripetal acceleration is expressed in terms of its linear velocity and radius. If both its linear velocity and the radius of its circular path are simultaneously doubled, its centripetal acceleration will:",
+        options: [
+            "Remain unchanged.",
+            "Be halved.",
+            "Double.",
+            "Quadruple."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that centripetal acceleration is 'a_c = v² / r'. If 'v' is doubled to '2v' and 'r' is doubled to '2r', the new centripetal acceleration becomes (2v)² / (2r) = 4v² / (2r) = 2(v²/r). Thus, the centripetal acceleration doubles."
+    },
+    {
+        question: "Q28: The instantaneous angular velocity of an object is changing its magnitude while maintaining a constant direction of its axis of rotation. This phenomenon implies that its instantaneous angular acceleration vector is oriented:",
+        options: [
+            "Perpendicular to the angular velocity vector.",
+            "Opposite to the angular displacement.",
+            "Along the axis of rotation, in the same direction as the change in angular velocity.",
+            "Towards the center of rotation."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that the direction of angular acceleration is along the axis of rotation, in the same direction as the change in angular velocity. If the magnitude of angular velocity is changing in a constant direction, the change vector is in that same direction."
+    },
+    {
+        question: "Q29: An object is undergoing uniform circular motion. Which of the following statements about its linear acceleration is correct?",
+        options: [
+            "Its linear acceleration is zero because its speed is constant.",
+            "It has a constant tangential acceleration.",
+            "It has a constant centripetal acceleration directed tangentially.",
+            "It has a centripetal acceleration that continuously changes direction."
+        ],
+        correctAnswer: 3,
+        reasoning: "The Book theory State that for uniform circular motion (constant speed), there is centripetal acceleration that causes a change in the direction of velocity. Since the object is continuously moving, the direction to the center (and thus the centripetal acceleration vector) is continuously changing."
+    },
+    {
+        question: "Q30: An object's instantaneous angular velocity is measured to be 180 degrees per second. When expressed in its corresponding SI unit, this value translates to:",
+        options: [
+            "Approximately 1 radian per second.",
+            "Exactly π radians per second.",
+            "Exactly 2π radians per second.",
+            "Approximately 0.5 revolutions per second."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that 1 radian is approximately 57.3 degrees. Conversely, 180 degrees is exactly π radians. So, 180 degrees per second is π radians per second, which is the SI unit (rad/s)."
+    },
+    {
+        question: "Q31: A satellite in a stable circular orbit around a planet experiences a centripetal force provided by gravity. If the orbital radius were to increase, how would the required centripetal force change, assuming the orbital angular speed is maintained?",
+        options: [
+            "It would remain unchanged.",
+            "It would decrease proportionally to the inverse of the radius.",
+            "It would increase proportionally to the radius.",
+            "It would increase proportionally to the square of the radius."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that centripetal force can be expressed as 'F_c = m ω²r'. If the angular speed 'ω' and mass 'm' are maintained, then 'F_c' is directly proportional to 'r'. Therefore, if 'r' increases, 'F_c' would increase proportionally to the radius."
+    },
+    {
+        question: "Q32: When considering the relationship between linear acceleration and angular acceleration, the vector form implies that the linear acceleration vector is always perpendicular to both the angular acceleration vector and the radius vector. This characteristic fundamentally relates to:",
+        options: [
+            "The nature of rotational inertia.",
+            "The definition of angular displacement.",
+            "The cross product operation in vector kinematics.",
+            "The distinction between average and instantaneous angular velocity."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that the vector form of the relationship is 'a = α × r'. The result of a cross product (like 'α × r') is a vector that is perpendicular to both of the input vectors ('α' and 'r')."
+    },
+    {
+        question: "Q33: An object is constrained to move in a circle. If the force directed towards the center of its path were to suddenly vanish, the object's subsequent motion, according to the principle of inertia, would be:",
+        options: [
+            "A spiral outwards.",
+            "A continued circular path with decreasing speed.",
+            "A straight line tangential to its original circular path.",
+            "A straight line directed towards the center."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that an object without any net force tends to move in a straight line at constant velocity. If the centripetal force (directed towards the center) vanishes, there is no longer a force to change the direction of motion, so the object will move tangentially to its path."
+    },
+    {
+        question: "Q34: If an object undergoes rotational motion such that its angular velocity vector changes both in magnitude and direction over time, then its angular acceleration vector will:",
+        options: [
+            "Always be parallel to the axis of rotation.",
+            "Be entirely caused by a change in its rotational speed.",
+            "Be directed along the axis of rotation, reflecting the overall change in the angular velocity vector.",
+            "Only exist if the angular speed is increasing."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that angular acceleration is the rate of change of angular velocity, and its direction is along the axis of rotation, in the same direction as the change in angular velocity. This definition accounts for both magnitude and direction changes of the angular velocity vector."
+    },
+    {
+        question: "Q35: For a rotating body, the linear speed of a point on its periphery is given by the product of its radius and angular speed. If the angular speed is halved, to maintain the same linear speed, the radius of the circular path must be:",
+        options: [
+            "Halved.",
+            "Doubled.",
+            "Quadrupled.",
+            "Maintained constant, meaning linear speed cannot be maintained."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that 'v = rω'. If 'ω' is halved to 'ω/2' and 'v' is to remain constant, then 'r' must be doubled. So, 'v = (2r)(ω/2) = rω'."
+    },
+    {
+        question: "Q36: The magnitude of centripetal acceleration can be expressed in terms of linear speed and radius, or angular speed and radius. These two expressions are equivalent because of the intrinsic relationship between:",
+        options: [
+            "Angular displacement and arc length.",
+            "Linear acceleration and tangential acceleration.",
+            "Linear velocity and angular velocity.",
+            "Centripetal force and mass."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that 'a_c = v²/r' and 'a_c = ω²r'. The second formula is derived by substituting 'v = rω' into the first, highlighting the direct link between linear and angular velocities."
+    },
+    {
+        question: "Q37: A rotating disk speeds up uniformly. A point on its rim experiences both centripetal and tangential acceleration. The centripetal acceleration primarily affects the point's:",
+        options: [
+            "Linear speed.",
+            "Angular speed.",
+            "Direction of linear velocity.",
+            "Magnitude of angular velocity."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that centripetal acceleration is the acceleration that causes a change in the *direction* of velocity, always directed towards the center of the circular path."
+    },
+    {
+        question: "Q38: An object's centripetal force is calculated using its mass, angular velocity, and the radius of its path. If both its mass and its radius are doubled, while its angular velocity is halved, the centripetal force will be:",
+        options: [
+            "Doubled.",
+            "Halved.",
+            "Quadrupled.",
+            "Unchanged."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that 'F_c = m ω²r'. If 'm' becomes '2m', 'ω' becomes 'ω/2', and 'r' becomes '2r', then 'F_c_new = (2m)(ω/2)²(2r) = 2m (ω²/4) 2r = m ω²r'. So, the force remains unchanged."
+    },
+    {
+        question: "Q39: In comparing centripetal acceleration and tangential acceleration, it is observed that:",
+        options: [
+            "Centripetal acceleration changes speed, while tangential acceleration changes direction.",
+            "Both change only the direction of linear velocity.",
+            "Tangential acceleration is always perpendicular to centripetal acceleration.",
+            "Both are always directed towards the center of the circular path."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that centripetal acceleration is directed towards the center, changing direction. Tangential acceleration is tangent to the path, changing speed. These two components of acceleration are therefore perpendicular to each other."
+    },
+    {
+        question: "Q40: An object moving in a circular path has its linear velocity and centripetal acceleration both acting. The relationship between their directions is always that they are:",
+        options: [
+            "Parallel.",
+            "Anti-parallel.",
+            "Perpendicular.",
+            "At a 45-degree angle."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that centripetal acceleration is always directed towards the center of the circular path. The linear velocity is always tangential to the circular path. A tangent to a circle is always perpendicular to the radius (and thus to the direction towards the center) at the point of tangency."
+    },
+    {
+        question: "Q41: Consider two objects of identical mass moving in circular paths. Object A has twice the linear speed of Object B, but Object A's path radius is half that of Object B. How does the centripetal force on Object A compare to that on Object B?",
+        options: [
+            "Object A experiences twice the centripetal force of Object B.",
+            "Object A experiences four times the centripetal force of Object B.",
+            "Object A experiences eight times the centripetal force of Object B.",
+            "Object A experiences half the centripetal force of Object B."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that 'F_c = m v²/r'. For Object A, 'v_A = 2v_B' and 'r_A = r_B/2'. So, 'F_c_A = m (2v_B)² / (r_B/2) = m (4v_B²) / (r_B/2) = 8 (m v_B² / r_B) = 8 F_c_B'. Thus, Object A experiences eight times the centripetal force of Object B."
+    },
+    {
+        question: "Q42: A rigid body begins rotating from rest with a constant angular acceleration. As time progresses, its angular velocity will change. The instantaneous angular velocity at any moment is directly proportional to:",
+        options: [
+            "Its angular displacement.",
+            "The square of the elapsed time.",
+            "The elapsed time.",
+            "The inverse of the elapsed time."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory defines angular acceleration as the rate of change of angular velocity, so if angular acceleration is constant, angular velocity changes linearly with time (like 'ω = ω₀ + αt' in analogous linear motion 'v = v₀ + at'). Starting from rest (ω₀=0), ω is directly proportional to 't'."
+    },
+    {
+        question: "Q43: An object is observed to have a non-zero centripetal acceleration, but its tangential acceleration is zero. This situation implies that the object's linear speed is:",
+        options: [
+            "Increasing.",
+            "Decreasing.",
+            "Constant.",
+            "Zero."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that tangential acceleration is caused by a change in the *magnitude* of velocity (speed). If tangential acceleration is zero, then the magnitude of the object's linear velocity (speed) must be constant."
+    },
+    {
+        question: "Q44: A rotating system has a known angular velocity and angular acceleration. If a point within this system is at a specific radius, its linear velocity and tangential acceleration are directly calculable. However, determining its centripetal acceleration requires additional knowledge of either its:",
+        options: [
+            "Angular displacement or total linear acceleration.",
+            "Mass or the net force acting upon it.",
+            "Linear speed or its total time of rotation.",
+            "Linear speed or its angular velocity."
+        ],
+        correctAnswer: 3,
+        reasoning: "The Book theory State that centripetal acceleration 'a_c' can be calculated using 'a_c = v²/r' (requiring linear speed 'v') or 'a_c = ω²r' (requiring angular velocity 'ω')."
+    },
+    {
+        question: "Q45: The definition of angular acceleration involves the rate of change of angular velocity. If an object is rotating at a constant rate, such as 60 revolutions per minute, its angular acceleration:",
+        options: [
+            "Is maximum.",
+            "Is constant and non-zero.",
+            "Is zero.",
+            "Depends on the radius of rotation."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that angular acceleration is the rate of change of angular velocity. If an object is rotating at a constant rate (constant angular velocity), then the rate of change of angular velocity is zero, meaning its angular acceleration is zero."
+    },
+    {
+        question: "Q46: An object is undergoing circular motion, and its centripetal force is supplied entirely by a string. If the string length is halved while the object's angular velocity remains constant, the tension in the string (representing centripetal force) will:",
+        options: [
+            "Double.",
+            "Halve.",
+            "Quadruple.",
+            "Remain unchanged."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that 'F_c = m ω²r'. If 'r' is halved to 'r/2' while 'm' and 'ω' remain constant, then 'F_c' will be halved as it is directly proportional to 'r'."
+    },
+    {
+        question: "Q47: A rigid body rotates about a fixed axis. If the vector representing its linear acceleration at a point on its periphery is perpendicular to the instantaneous linear velocity vector at that point, this implies that:",
+        options: [
+            "The linear speed of the point is changing.",
+            "The angular speed of the body is increasing.",
+            "The body is undergoing uniform circular motion.",
+            "The tangential acceleration component is non-zero."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory State that linear acceleration 'a' has two components: centripetal 'a_c' (perpendicular to 'v') and tangential 'a_t' (parallel to 'v'). If the total linear acceleration 'a' is *only* perpendicular to 'v', it means 'a_t' must be zero, and thus 'a = a_c'. Zero tangential acceleration implies that the linear speed is constant, which is the definition of uniform circular motion."
+    },
+    {
+        question: "Q48: Consider a rotating object where a particle at radius 'r' experiences a centripetal acceleration proportional to the square of its linear speed and inversely proportional to its radius. If this particle's angular speed is doubled, and its radius is simultaneously halved, its linear speed will:",
+        options: [
+            "Remain unchanged.",
+            "Double.",
+            "Halve.",
+            "Quadruple."
+        ],
+        correctAnswer: 0,
+        reasoning: "The Book theory State that 'v = rω'. If 'ω' is doubled to '2ω' and 'r' is halved to 'r/2', then 'v_new = (r/2)(2ω) = rω'. Thus, the linear speed remains unchanged."
+    },
+    {
+        question: "Q49: The concept of average angular velocity is useful for describing the overall rotational rate over a time interval. If the instantaneous angular velocity of an object is non-uniform, then its average angular velocity over any non-zero time interval is:",
+        options: [
+            "Always greater than its instantaneous angular velocity.",
+            "Always less than its instantaneous angular velocity.",
+            "Equal to its instantaneous angular velocity at some point within the interval.",
+            "Not directly related to its instantaneous angular velocity at any specific moment."
+        ],
+        correctAnswer: 2,
+        reasoning: "The Book theory implicitly supports the Mean Value Theorem for derivatives (and thus integrals). Since instantaneous angular velocity is the limit of average angular velocity, if the instantaneous angular velocity is continuous (which it typically is in physical motion), then for a non-uniform motion, the average angular velocity over an interval must be equal to the instantaneous angular velocity at at least one point within that interval. The provided text states that 'for uniform angular motion, average angular velocity equals instantaneous angular velocity', implying a difference for non-uniform motion, but not a constant inequality."
+    },
+    {
+        question: "Q50: An object is undergoing circular motion such that its centripetal acceleration is constant in magnitude. This implies that the object's centripetal force:",
+        options: [
+            "Is changing in magnitude.",
+            "Is also constant in magnitude, assuming constant mass.",
+            "Must be zero, as acceleration is constant.",
+            "Is constantly directed outwards from the center."
+        ],
+        correctAnswer: 1,
+        reasoning: "The Book theory State that 'F_c = m a_c'. If the centripetal acceleration 'a_c' is constant in magnitude and the mass 'm' is assumed constant (as is standard for such problems), then the centripetal force 'F_c' will also be constant in magnitude."
+    }
+];
+
+// Constants
+const QUIZ_ACCESS_CODE = "PreMium-A-12345";
+const DEV_ACCESS_CODE = "Dev-PDA-001";
+const ACADEMY_NAME = "WHITE COAT WORRIORS ";
+const QUIZ_SUBJECT = "Physics ";
+const WEBSITE_LINK = "https://premiumdoctoracademy.com";
+const WHATSAPP_CONTACT = "03287743851";
+const WHATSAPP_COMMUNITY = "https://whatsapp.com/channel/0029VaFCIU6EquiOlXWcNR1X";
+const TIME_PER_MCQ = 60;
+const MARK_PER_MCQ = 1;
+const NEGATIVE_MARKING = 0;
+
+// Global state variables
+let currentQuizId = 'WCW-PHY-0011';
+let quizData = quizData_WCW_PHY_0011;
+let currentQuestion = 0;
+let userAnswers = Array(quizData.length).fill(null);
+let timeLeft;
+let questionTimeLeft;
+let totalTimeInterval;
+let questionTimeInterval;
+let studentData = {};
+let studentAccessCode = "";
+
+// DOM elements
+const questionNavEl = document.getElementById('question-nav');
+const questionTextEl = document.getElementById('question-text');
+const optionsContainerEl = document.getElementById('options-container');
+const reasoningEl = document.getElementById('reasoning');
+const reasoningTextEl = document.getElementById('reasoning-text');
+const quizTitleEl = document.getElementById('quiz-title');
+const quizSubjectEl = document.getElementById('quiz-subject');
+const perMcqTimeEl = document.getElementById('per-mcq-time');
+const totalTimerEl = document.getElementById('timer');
+const questionTimerEl = document.getElementById('question-timer');
+const quizProgressEl = document.getElementById('quiz-progress');
+const studentInfoTable = document.getElementById('student-info-table');
+const quizResultsTable = document.getElementById('quiz-results-table');
+const allMcqsList = document.getElementById('all-mcqs-list');
+const devPasswordInput = document.getElementById('developerPassword');
+const devErrorBox = document.getElementById('dev-error-box');
+const quizAccessCodeInput = document.getElementById('quizAccessCode');
+const quizAccessErrorBox = document.getElementById('quiz-error-box');
+const toggleDevPasswordIcon = document.getElementById('toggleDeveloperPassword');
+const toggleQuizCodeIcon = document.getElementById('toggleQuizAccessCode');
+const websiteLinkEl = document.getElementById('website-link');
+const whatsappContactLinkEl = document.getElementById('whatsapp-contact-link');
+const whatsappCommunityLinkEl = document.getElementById('whatsapp-community-link');
+const reasoningBtn = document.getElementById('reasoning-btn');
+const quizNotificationEl = document.getElementById('quiz-notification');
+const notificationTitleEl = document.getElementById('notification-title');
+const notificationMessageEl = document.getElementById('notification-message');
+const notificationYesBtn = document.getElementById('notification-yes');
+const notificationNoBtn = document.getElementById('notification-no');
+const correctCountEl = document.getElementById('correct-count');
+const incorrectCountEl = document.getElementById('incorrect-count');
+const unansweredCountEl = document.getElementById('unanswered-count');
+const performanceFillEl = document.getElementById('performance-fill');
+
+
+/**
+ * @description Sends data to the Google Apps Script endpoint.
+ * @param {object} data - The payload containing type ('registration' or 'quiz_result') and data.
+ */
+function sendDataToSheet(data) {
+    if (!SHEET_SCRIPT_URL || SHEET_SCRIPT_URL.includes('YOUR_DEPLOYED_WEB_APP_URL')) {
+        console.error('SHEET_SCRIPT_URL is not configured. Data not sent to Google Sheet.');
+        return Promise.resolve({ success: false, message: 'Script URL not configured.' });
+    }
+
+    return fetch(SHEET_SCRIPT_URL, {
+        method: 'POST',
+        // 'no-cors' is necessary for Apps Script to accept cross-origin POST requests from a web page
+        mode: 'no-cors',
+        cache: 'no-cache',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        // Cannot read response body with 'no-cors', assume request was sent successfully
+        return { success: true, message: 'Request sent to Google Script.' };
+    })
+    .catch(error => {
+        console.error('Sheet Data Send Error:', error);
+        return { success: false, message: 'Failed to send request to Google Script.' };
+    });
+}
+
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    const storedStudentData = localStorage.getItem('studentData');
+    if (storedStudentData) {
+        studentData = JSON.parse(storedStudentData);
+        document.getElementById('studentName').value = studentData['Student Name'] || '';
+        document.getElementById('fatherName').value = studentData['Father Name'] || '';
+        document.getElementById('email').value = studentData['Email'] || '';
+        document.getElementById('mobile').value = studentData['Mobile'] || '';
+        document.getElementById('city').value = studentData['City'] || '';
+    }
+    const storedCode = localStorage.getItem('studentAccessCode');
+    if (storedCode) {
+        studentAccessCode = storedCode;
+    }
+    
+    showPage('signin-page');
+    
+    if (toggleDevPasswordIcon) toggleDevPasswordIcon.addEventListener('click', () => togglePasswordVisibility('developerPassword', 'toggleDeveloperPassword'));
+    if (toggleQuizCodeIcon) toggleQuizCodeIcon.addEventListener('click', () => togglePasswordVisibility('quizAccessCode', 'toggleQuizAccessCode'));
+});
+
+function showQuizNotification(title, message, type = 'info') {
+    const allowedNotifications = ['Registration Successful', 'Access Granted', 
+                                 'Quiz Completed!', 'Quiz Reset', 'Registration Error', 'Submission Error', 'Registration Warning'];
+    
+    if (!allowedNotifications.includes(title)) {
+        return;
+    }
+    
+    notificationTitleEl.textContent = title;
+    notificationMessageEl.textContent = message;
+    
+    quizNotificationEl.classList.remove('warning', 'error');
+    
+    if (type === 'warning') {
+        quizNotificationEl.classList.add('warning');
+    } else if (type === 'error') {
+        quizNotificationEl.classList.add('error');
+    }
+    
+    quizNotificationEl.classList.add('show');
+    
+    setTimeout(() => {
+        if (quizNotificationEl.classList.contains('show')) {
+            hideQuizNotification();
+        }
+    }, 5000);
+}
+
+function hideQuizNotification() {
+    quizNotificationEl.classList.remove('show');
+}
+
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => page.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.error-box, .success-box').forEach(el => el.style.display = 'none');
+}
+
+function togglePasswordVisibility(inputID, iconID) {
+    const passwordInput = document.getElementById(inputID);
+    const toggleIcon = document.getElementById(iconID);
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+    } else {
+        passwordInput.type = 'password';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+    }
+}
+
+function showQuizAccessForm() {
+    document.getElementById('quiz-access-form').style.display = 'flex';
+    document.getElementById('developer-access-form').style.display = 'none';
+}
+
+function showDeveloperAccessForm() {
+    document.getElementById('developer-access-form').style.display = 'flex';
+    document.getElementById('quiz-access-form').style.display = 'none';
+}
+
+function showRegistrationPage() {
+    showPage('registration-page');
+}
+
+// Registration Handler
+function generateAccessCode(studentName, fatherName) {
+    const studentInitials = studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const fatherInitials = fatherName.split(' ').map(n => n[0]).join('').toUpperCase();
+    const uniqueId = Math.random().toString(36).substring(2, 7).toUpperCase();
+
+    return `${ACADEMY_NAME.replace(/\s+/g, '-')}-${studentInitials}${fatherInitials}-${uniqueId}`;
+}
+
+function handleRegistration() {
+    const sName = document.getElementById('studentName').value.trim();
+    const fName = document.getElementById('fatherName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const city = document.getElementById('city').value.trim();
+    
+    if (!sName || !fName || !email || !mobile || !city) {
+        showQuizNotification('Registration Error', 'Please fill in all the registration details.', 'error');
+        return;
+    }
+    
+    // Generate access code
+    const generatedCode = generateAccessCode(sName, fName);
+    studentAccessCode = generatedCode;
+
+    studentData = {
+        'Student Name': sName,
+        'Father Name': fName,
+        'Email': email,
+        'Mobile': mobile,
+        'City': city
+    };
+
+    // --- NEW: SEND REGISTRATION DATA TO GOOGLE SHEET ---
+    const registrationDataToSend = {
+        type: 'registration',
+        accessCode: generatedCode,
+        studentName: sName,
+        fatherName: fName,
+        email: email,
+        mobile: mobile,
+        city: city
+    };
+    
+    sendDataToSheet(registrationDataToSend)
+        .then(response => {
+            console.log('Sheet Registration Response:', response);
+            showQuizNotification('Registration Successful', `Your code: ${generatedCode}. Data submitted to sheet.`, 'info');
+        })
+        .catch(error => {
+            console.error('Sheet Registration Error:', error);
+            showQuizNotification('Registration Warning', `Registration saved locally, but sheet submission failed.`, 'warning');
+        });
+    // ----------------------------------------------------
+    
+    // Store data locally
+    localStorage.setItem('studentAccessCode', generatedCode);
+    localStorage.setItem('studentData', JSON.stringify(studentData));
+    
+    const registrations = JSON.parse(localStorage.getItem('wcwRegistrations') || '[]');
+    registrations.push({
+        ...studentData,
+        accessCode: generatedCode,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwRegistrations', JSON.stringify(registrations));
+    
+    
+    // Start the quiz after registration
+    startQuiz('WCW-PHY-0011', 'Student', generatedCode);
+}
+
+// Quiz Access Handler
+function checkDeveloperPassword() {
+    devErrorBox.style.display = 'none';
+    if (devPasswordInput.value === DEV_ACCESS_CODE) {
+        showQuizNotification('Access Granted', 'Welcome! You have successfully logged in as a developer.', 'info');
+        startQuiz('WCW-PHY-0011', 'Developer', DEV_ACCESS_CODE);
+    } else {
+        devErrorBox.style.display = 'block';
+    }
+}
+
+function accessQuiz(inputCode) {
+    const errorBox = document.getElementById('quiz-error-box');
+    errorBox.style.display = 'none';
+    
+    const storedStudentCode = localStorage.getItem('studentAccessCode');
+    
+    if (inputCode === QUIZ_ACCESS_CODE || inputCode === DEV_ACCESS_CODE || inputCode === storedStudentCode) {
+        showQuizNotification('Access Granted', 'Welcome! You can now start the quiz.', 'info');
+        startQuiz('WCW-PHY-0011', 'Student', inputCode);
+    } else {
+        errorBox.style.display = 'block';
+    }
+}
+
+function startQuiz(quizId, userType, code) {
+    currentQuizId = quizId;
+    quizData = quizData_WCW_PHY_0011;
+    
+    // Always start fresh - no progress restoration
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    questionTimeLeft = TIME_PER_MCQ;
+    
+    localStorage.setItem('lastAccessCode', code);
+
+    showPage('quiz-page');
+    initQuiz();
+}
+
+// Quiz Logic
+function initQuiz() {
+    quizSubjectEl.textContent = QUIZ_SUBJECT;
+    perMcqTimeEl.textContent = Math.floor(TIME_PER_MCQ / 60);
+    
+    websiteLinkEl.href = WEBSITE_LINK;
+    whatsappContactLinkEl.href = 'https://wa.me/' + WHATSAPP_CONTACT;
+    whatsappCommunityLinkEl.href = WHATSAPP_COMMUNITY;
+    
+    quizTitleEl.textContent = `Test - ID: ${currentQuizId}`;
+    renderQuestionNav();
+    renderQuestion();
+
+    if (totalTimeInterval) clearInterval(totalTimeInterval);
+    if (questionTimeInterval) clearInterval(questionTimeInterval);
+    
+    totalTimeInterval = setInterval(updateTotalTimer, 1000);
+    questionTimeInterval = setInterval(updateQuestionTimer, 1000);
+}
+
+function updateTotalTimer() {
+    if (timeLeft > 0) {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        totalTimerEl.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    } else {
+        clearInterval(totalTimeInterval);
+        submitTest(true);
+    }
+}
+
+function updateQuestionTimer() {
+    if (questionTimeLeft > 0) {
+        questionTimeLeft--;
+        questionTimerEl.textContent = `${questionTimeLeft}`;
+    } else {
+        questionTimeLeft = TIME_PER_MCQ;
+        navigateQuestion('next');
+    }
+}
+
+function renderQuestionNav() {
+    questionNavEl.innerHTML = '';
+    quizData.forEach((_, index) => {
+        const navItem = document.createElement('div');
+        navItem.classList.add('question-nav-item');
+        navItem.textContent = index + 1;
+        navItem.onclick = () => navigateQuestion(index);
+        
+        if (index === currentQuestion) {
+            navItem.classList.add('current');
+        } else if (userAnswers[index] !== null) {
+            navItem.classList.add('solved');
+        } else if (userAnswers.slice(0, index).some(ans => ans !== null) || index < currentQuestion) {
+             navItem.classList.add('visited');
+        }
+        
+        questionNavEl.appendChild(navItem);
+    });
+    updateProgressBar();
+}
+
+function updateProgressBar() {
+    const solvedCount = userAnswers.filter(answer => answer !== null).length;
+    const progress = (solvedCount / quizData.length) * 100;
+    quizProgressEl.style.width = `${progress}%`;
+}
+
+function renderQuestion() {
+    reasoningEl.style.display = 'none';
+    reasoningBtn.classList.add('disabled');
+    const question = quizData[currentQuestion];
+    questionTextEl.textContent = `${currentQuestion + 1}. ${question.question}`;
+    
+    optionsContainerEl.innerHTML = '';
+    question.options.forEach((option, index) => {
+        const optionEl = document.createElement('div');
+        optionEl.classList.add('option');
+        optionEl.textContent = option;
+        
+        const isAnswered = userAnswers[currentQuestion] !== null;
+
+        if (!isAnswered) {
+            optionEl.onclick = () => selectOption(index);
+        } else {
+            if (index === question.correctAnswer) {
+                optionEl.classList.add('correct');
+            } else if (index === userAnswers[currentQuestion]) {
+                optionEl.classList.add('incorrect');
+            }
+        }
+        
+        if (userAnswers[currentQuestion] === index) {
+            optionEl.classList.add('selected');
+        }
+
+        optionsContainerEl.appendChild(optionEl);
+    });
+    
+    questionTimeLeft = TIME_PER_MCQ;
+    questionTimerEl.textContent = `${questionTimeLeft}`;
+    renderQuestionNav();
+    
+    if (userAnswers[currentQuestion] !== null) {
+        reasoningBtn.classList.remove('disabled');
+    }
+}
+
+function selectOption(optionIndex) {
+    const question = quizData[currentQuestion];
+    userAnswers[currentQuestion] = optionIndex;
+    
+    reasoningBtn.classList.remove('disabled');
+    
+    const options = optionsContainerEl.querySelectorAll('.option');
+    options.forEach((option, index) => {
+        option.onclick = null;
+        option.classList.remove('selected', 'correct', 'incorrect');
+        
+        if (index === question.correctAnswer) {
+            option.classList.add('correct');
+        } else if (index === optionIndex) {
+            option.classList.add('incorrect');
+        }
+        
+        if (index === optionIndex) {
+             option.classList.add('selected');
+        }
+    });
+
+    renderQuestionNav();
+    
+    setTimeout(() => {
+        navigateQuestion('next');
+    }, 800);
+}
+
+function navigateQuestion(direction) {
+    const totalQuestions = quizData.length;
+    let nextIndex;
+
+    if (typeof direction === 'number') {
+        nextIndex = direction;
+    } else if (direction === 'next') {
+        nextIndex = (currentQuestion + 1) % totalQuestions;
+    } else if (direction === 'prev') {
+        nextIndex = (currentQuestion - 1 + totalQuestions) % totalQuestions;
+    } else {
+        return;
+    }
+
+    if (nextIndex === currentQuestion) return;
+    
+    currentQuestion = nextIndex;
+    renderQuestion();
+}
+
+function toggleReasoning() {
+    if (reasoningBtn.classList.contains('disabled')) return;
+    
+    const question = quizData[currentQuestion];
+    if (reasoningEl.style.display === 'block') {
+        reasoningEl.style.display = 'none';
+    } else {
+        reasoningTextEl.textContent = question.reasoning;
+        reasoningEl.style.display = 'block';
+    }
+}
+
+function submitTest(isTimeout = false) {
+    if (!isTimeout && !confirm('Are you sure you want to submit the quiz?')) {
+        return;
+    }
+    
+    clearInterval(totalTimeInterval);
+    clearInterval(questionTimeInterval);
+
+    let correct = 0;
+    let incorrect = 0;
+    let unanswered = 0;
+
+    quizData.forEach((question, index) => {
+        if (userAnswers[index] === null) {
+            unanswered++;
+        } else if (userAnswers[index] === question.correctAnswer) {
+            correct++;
+        } else {
+            incorrect++;
+        }
+    });
+
+    const totalQuestions = quizData.length;
+    const totalScore = (correct * MARK_PER_MCQ) - (incorrect * NEGATIVE_MARKING);
+    const totalMarks = totalQuestions * MARK_PER_MCQ;
+
+    correctCountEl.textContent = correct;
+    incorrectCountEl.textContent = incorrect;
+    unansweredCountEl.textContent = unanswered;
+    
+    const performancePercentage = (correct / totalQuestions) * 100;
+    performanceFillEl.style.width = `${performancePercentage}%`;
+
+    const savedStudentData = JSON.parse(localStorage.getItem('studentData') || '{}');
+    const lastAccessCode = localStorage.getItem('lastAccessCode') || 'N/A';
+    
+    let studentInfoHtml = '';
+    for (const [key, value] of Object.entries(savedStudentData)) {
+        studentInfoHtml += `<tr><td>${key}</td><td>${value}</td></tr>`;
+    }
+    studentInfoHtml += `<tr><td>Access Code Used</td><td>${lastAccessCode}</td></tr>`;
+    studentInfoTable.innerHTML = studentInfoHtml;
+
+    quizResultsTable.innerHTML = `
+        <tr><td>Quiz ID</td><td>${currentQuizId}</td></tr>
+        <tr><td>Total Questions</td><td>${totalQuestions}</td></tr>
+        <tr><td>Correct Answers</td><td>${correct}</td></tr>
+        <tr><td>Incorrect Answers</td><td>${incorrect}</td></tr>
+        <tr><td>Unanswered</td><td>${unanswered}</td></tr>
+        <tr><td>Your Score</td><td>${totalScore} / ${totalMarks}</td></tr>
+    `;
+
+    // --- NEW: SEND QUIZ RESULTS TO GOOGLE SHEET ---
+    if (lastAccessCode && lastAccessCode !== 'N/A') {
+        const resultsDataToSend = {
+            type: 'quiz_result',
+            accessCode: lastAccessCode,
+            quizId: currentQuizId,
+            totalQuestions: totalQuestions,
+            correct: correct,
+            incorrect: incorrect,
+            unanswered: unanswered,
+            totalScore: totalScore,
+            totalMarks: totalMarks,
+            studentName: savedStudentData['Student Name'] || 'Unknown' 
+        };
+
+        sendDataToSheet(resultsDataToSend)
+            .then(response => {
+                console.log('Sheet Results Update Response:', response);
+            })
+            .catch(error => {
+                console.error('Sheet Results Update Error:', error);
+                showQuizNotification('Submission Error', 'Failed to send results to the server sheet.', 'error');
+            });
+    }
+    // ----------------------------------------------------
+
+
+    const results = JSON.parse(localStorage.getItem('wcwQuizResults') || '[]');
+    results.push({
+        studentName: savedStudentData['Student Name'] || 'Unknown',
+        accessCode: lastAccessCode,
+        quizId: currentQuizId,
+        totalQuestions: totalQuestions,
+        correct: correct,
+        incorrect: incorrect,
+        unanswered: unanswered,
+        totalScore: totalScore,
+        totalMarks: totalMarks,
+        timestamp: new Date().toISOString()
+    });
+    localStorage.setItem('wcwQuizResults', JSON.stringify(results));
+    
+    showQuizNotification('Quiz Completed!', `Your score: ${totalScore}/${totalMarks}. Check the results page for details.`, 'info');
+    
+    showPage('results-page');
+}
+
+function restartTest() {
+    if (confirm('Are you sure you want to retake the full test? Your current progress will be lost.')) {
+        quizData = quizData_WCW_PHY_0011;
+        currentQuestion = 0;
+        userAnswers = Array(quizData.length).fill(null);
+        timeLeft = quizData.length * TIME_PER_MCQ;
+        
+        showPage('quiz-page');
+        initQuiz();
+    }
+}
+
+function retakeIncorrect() {
+    const incorrectIndices = quizData.map((question, index) => {
+        const isIncorrect = userAnswers[index] !== null && 
+                            userAnswers[index] !== question.correctAnswer;
+        return isIncorrect ? index : -1;
+    }).filter(index => index !== -1);
+    
+    if (incorrectIndices.length === 0) {
+        showQuizNotification('No Incorrect Questions', 'You have no incorrect questions to retake!', 'info');
+        return;
+    }
+    
+    quizData = incorrectIndices.map(index => quizData_WCW_PHY_0011[index]);
+    currentQuestion = 0;
+    userAnswers = Array(quizData.length).fill(null);
+    timeLeft = quizData.length * TIME_PER_MCQ;
+    
+    showPage('quiz-page');
+    initQuiz();
+}
+
+function viewAllMcqs() {
+    allMcqsList.innerHTML = '';
+    quizData_WCW_PHY_0011.forEach((question, index) => {
+        const mcqItem = document.createElement('div');
+        mcqItem.classList.add('all-mcq-item');
+        mcqItem.innerHTML = `
+            <div class="question-text">${index + 1}. ${question.question}</div>
+            <div class="all-mcq-options">
+                ${question.options.map((option, optIndex) => `
+                    <div class="all-mcq-option ${optIndex === question.correctAnswer ? 'correct' : ''}">
+                        ${option}
+                    </div>
+                `).join('')}
+            </div>
+            <div class="all-mcq-reasoning">
+                <strong>Reasoning:</strong> ${question.reasoning}
+            </div>
+        `;
+        allMcqsList.appendChild(mcqItem);
+    });
+    showPage('all-mcqs-page');
+}</script>
